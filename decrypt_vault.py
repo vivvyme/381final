@@ -37,9 +37,14 @@ def load_auth():
         print(result.stderr)
         raise RuntimeError("Unable to decrypt vault file")
 
-    # Load the decrypted yaml into a dictionary
-    secrets = yaml.safe_load(result.stdout)
+    # Returns the yaml as a dictionary
+    return yaml.safe_load(result.stdout)
 
-    # Return the username and password
-    return secrets["cisco_user"], secrets["cisco_pass"]
+# Returns a specific value based on given key
+def get_secret(key):
+    secrets = load_auth()
 
+    if key not in secrets:
+        raise KeyError(f"Secret '{key}' not found")
+
+    return secrets[key]
