@@ -7,7 +7,6 @@ on:
     paths: ['ansible/**', '.github/workflows/ci.yml', '.github/actions/**']
   pull_request:
     branches: [main]
-    paths: ['ansible/**', '.github/workflows/ci.yml', '.github/actions/**']
   workflow_dispatch:
 
 permissions:
