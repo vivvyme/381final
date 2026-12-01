@@ -1,2 +1,4 @@
 __pycache__/
 .vaultpass
+ansible/collections/ansible_collections/
+ansible/collections/*.info
