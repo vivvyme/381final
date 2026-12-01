@@ -7,7 +7,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 
 # Define paths to the encrypted variables and vault password
-VAULT_FILE = BASE_DIR / "device_auths.yml"
+VAULT_FILE = BASE_DIR / "group_vars" / "all.yml"
 PASSWORD_FILE = BASE_DIR / ".vaultpass"
 
 def load_auth():
@@ -32,10 +32,10 @@ def load_auth():
     )
 
     # Error catcher
-    if result.returncode != 0:
-        print("Vault decryption failed:")
-        print(result.stderr)
-        raise RuntimeError("Unable to decrypt vault file")
+    #if result.returncode != 0:
+    #    print("Vault decryption failed:")
+    #    print(result.stderr)
+    #    raise RuntimeError("Unable to decrypt vault file")
 
     # Returns the yaml as a dictionary
     return yaml.safe_load(result.stdout)

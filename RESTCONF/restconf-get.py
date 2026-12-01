@@ -21,8 +21,6 @@ cisco_user = get_secret('cisco_user')
 cisco_pass = get_secret('cisco_pass')
 basicauth = (cisco_user, cisco_pass)
 
-print(f'Auth {basicauth}')
-
 resp = requests.get(api_url, auth=basicauth, headers=headers, verify=False)
 print(resp) # expect <Response [200]>
 print(json.dumps(resp.json(), indent=2)) # the interfaces, as JSON
