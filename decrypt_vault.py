@@ -7,7 +7,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 
 # Define paths to the encrypted variables and vault password
-VAULT_FILE = BASE_DIR / "passwd.yml"
+VAULT_FILE = BASE_DIR / "device_auths.yml"
 PASSWORD_FILE = BASE_DIR / ".vaultpass"
 
 def load_auth():
