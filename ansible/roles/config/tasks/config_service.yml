@@ -1,0 +1,24 @@
+---
+- name: Start Service Config Block
+  block:
+    - name: Enable Password Encryption
+      cisco.ios.ios_config:
+        lines:
+          - service password-encryption
+
+    - name: Config NTP Server (time.google.com)
+      cisco.ios.ios_config:
+        lines:
+          - "ntp server {{ ntp_server }}"
+
+    - name: Config Buffered Logging
+      cisco.ios.ios_config:
+        lines:
+          - "logging buffered {{ logging_buffer_size }}"
+
+    - name: Enable HTTPS Server And RESTCONF
+      cisco.ios.ios_config:
+        lines:
+          - ip http secure-server
+          - ip http authentication local
+          - restconf
