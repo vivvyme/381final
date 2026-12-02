@@ -16,9 +16,11 @@ from decrypt_vault import get_secret
 MODEL = "claude-haiku-4-5"   # low-cost model
 
 DEVICES = {
-    "R1":  {"host": "192.168.100.1"},
-    "R2":  {"host": "192.168.100.2"},
-    "SW1": {"host": "192.168.100.3"},
+    "R1":  {"host": "10.100.10.10"},
+    "R2":  {"host": "10.100.10.20"},
+    "R3":  {"host": "10.100.10.30"},
+    "SW1": {"host": "10.100.10.100"},
+    "SW2": {"host": "10.100.10.200"},
 }
 
 cisco_user = get_secret('cisco_user')
