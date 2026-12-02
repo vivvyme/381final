@@ -1,6 +1,14 @@
 from mcp.server.fastmcp import FastMCP
 from netmiko import ConnectHandler
 
+import sys
+from pathlib import Path
+# Add the parent directory to Python's import path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+# Import the decryption module
+from decrypt_vault import get_secret
+
 mcp = FastMCP("net-tools")
 
 DEVICES = {
@@ -8,8 +16,12 @@ DEVICES = {
     "R2":  {"host": "192.168.100.2"},
     "SW1": {"host": "192.168.100.3"},
 }
-CREDS = {"device_type": "cisco_ios", "username": "cisco",
-         "password": "cisco", "secret": "cisco"}
+
+cisco_user = get_secret('cisco_user')
+cisco_pass = get_secret('cisco_pass')
+
+CREDS = {"device_type": "cisco_ios", "username": cisco_user,
+         "password": cisco_pass, "secret": cisco_pass}
 
 def _connect(device):
     return ConnectHandler(host=DEVICES[device]["host"], **CREDS)
