@@ -21,7 +21,7 @@ devices:
     interfaces:
       - name: GigabitEthernet0/0/0.10
         description: Management
-        ip: 10.100.10.20
+        ip: 10.100.10.10
         mask: 255.255.255.0
       - name: GigabitEthernet0/0/0.20
         description: Voice
