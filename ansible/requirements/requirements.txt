@@ -1,7 +1,7 @@
-ansible-core>=2.18,<2.23
+ansible-core>=2.18,<2.22  # 2.22 breaks ansible.netcommon's enable become plugin
 ansible-lint>=25.1
 yamllint>=1.35
 # Runtime deps for network modules / filters
-paramiko>=3.4
+paramiko>=3.4,<5  # 5.0 removed SHA1 kex; devices only offer diffie-hellman-group14-sha1
 jmespath>=1.0
 netaddr>=1.0

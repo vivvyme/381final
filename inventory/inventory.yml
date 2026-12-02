@@ -3,9 +3,9 @@ all:
   children:
     switches:
       hosts:
-        SW1:
+        SCore:
           ansible_host: 10.100.10.100
-        SW2:
+        SAcc:
           ansible_host: 10.100.10.200
     routers:
       hosts:
