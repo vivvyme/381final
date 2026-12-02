@@ -1,6 +1,35 @@
 ---
-# - name: Start Base Config Block
-#   block:
-#     - name: Config Hostname
-#       cisco.ios.ios_config:
-#         lines:
+- name: Start Switch Base Config Block
+  block:
+    - name: Config Trunk Ports
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines:
+          - "description {{ item.description }}"
+          - switchport mode trunk
+          - no shutdown
+      loop: "{{ switch_trunks[inventory_hostname] | default([]) }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Config Access Ports
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines:
+          - "description {{ item.description }}"
+          - switchport mode access
+          - "switchport access vlan {{ item.vlan }}"
+          - no shutdown
+      loop: "{{ switch_access_ports[inventory_hostname] | default([]) }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Config SVIs
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines:
+          - "ip address {{ item.ip }} {{ item.mask }}"
+          - no shutdown
+      loop: "{{ switch_svis[inventory_hostname] | default([]) }}"
+      loop_control:
+        label: "{{ item.name }}"
