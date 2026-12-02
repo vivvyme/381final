@@ -1,6 +1,41 @@
-$ANSIBLE_VAULT;1.1;AES256
-64666336633161633863613064393538386232633164373531396331393639353930653932336332
-6262633832316230393865376534636664363466626435320a363430313062363731366561373435
-64363631363034383430653665303066633361316438643835366132366665376335343766353361
-3236633335333937660a303664363439613130313966643139353938363938356335336532303130
-3730
+---
+# VLANs (both switches); manual: true = configured by hand, skipped by Ansible
+vlans:
+  - id: 10
+    name: Mgmt
+    manual: true
+  - id: 20
+    name: Data
+  - id: 30
+    name: Voice
+
+# Interfaces as currently configured on the switches (from CDP + show interfaces)
+switch_svis:
+  SCore:
+    - name: Vlan10
+      ip: 10.100.10.100/24
+  SAcc:
+    - name: Vlan10
+      ip: 10.100.10.200/24
+
+# Trunks: mode on, all VLANs allowed, native VLAN 1 (defaults)
+switch_trunks:
+  SCore:
+    - name: GigabitEthernet1/0/1
+      description: R1
+    - name: GigabitEthernet1/0/2
+      description: R2
+    - name: GigabitEthernet1/0/3
+      description: R3
+    - name: GigabitEthernet1/0/4
+      description: SAcc
+  SAcc:
+    - name: GigabitEthernet1/0/1
+      description: SCore
+
+switch_access_ports:
+  SCore: []
+  SAcc:
+    - name: GigabitEthernet1/0/24
+      description: Ansible
+      vlan: 10
