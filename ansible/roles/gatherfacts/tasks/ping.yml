@@ -5,3 +5,13 @@
 
 - name: Verify Connectivity To Devices
   ansible.builtin.ping:
+
+- name: Verify Login To Devices
+  cisco.ios.ios_command:
+    commands:
+      - show version | include uptime
+  register: gatherfacts_login
+
+- name: Show Device Login Result
+  ansible.builtin.debug:
+    msg: "{{ inventory_hostname }} logged in: {{ gatherfacts_login.stdout[0] }}"
