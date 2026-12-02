@@ -1,0 +1,67 @@
+devices:
+  - name: R1
+    interfaces:
+      - name: GigabitEthernet0/0/0.10
+        description: Management
+        ip: 10.100.10.10
+        mask: 255.255.255.0
+      - name: GigabitEthernet0/0/0.20
+        description: Voice
+        ip: 10.10.20.10
+        mask: 255.255.255.0
+      - name: GigabitEthernet0/0/0.30
+        description: Data
+        ip: 10.10.30.10
+        mask: 255.255.255.0
+      - name: Loopback1
+        description: lo1
+        ip: 10.10.40.10
+        mask: 255.255.255.0
+  - name: R2
+    interfaces:
+      - name: GigabitEthernet0/0/0.10
+        description: Management
+        ip: 10.100.10.20
+        mask: 255.255.255.0
+      - name: GigabitEthernet0/0/0.20
+        description: Voice
+        ip: 10.10.20.20
+        mask: 255.255.255.0
+      - name: GigabitEthernet0/0/0.30
+        description: Data
+        ip: 10.10.30.20
+        mask: 255.255.255.0
+      - name: Loopback1
+        description: lo1
+        ip: 10.10.50.20
+        mask: 255.255.255.0
+  - name: R3
+    interfaces:
+      - name: GigabitEthernet0/0/0.10
+        description: Management
+        ip: 10.100.10.30
+        mask: 255.255.255.0
+      - name: GigabitEthernet0/0/0.20
+        description: Voice
+        ip: 10.10.20.30
+        mask: 255.255.255.0
+      - name: GigabitEthernet0/0/0.30
+        description: Data
+        ip: 10.10.30.30
+        mask: 255.255.255.0
+      - name: Loopback1
+        description: lo1
+        ip: 10.10.60.30
+        mask: 255.255.255.0
+  - name: SW1
+    interfaces:
+      - name: Vlan10
+        description: Management
+        ip: 10.100.10.100
+        mask: 255.255.255.0
+  - name: SW2
+    interfaces:
+      - name: Vlan10
+        description: Management
+        ip: 10.100.10.200
+        mask: 255.255.255.0
