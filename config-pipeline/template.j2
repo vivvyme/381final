@@ -1,9 +1,54 @@
-hostname {{ device.name }}
+
+hostname {{ device }}
 !
-{% for intf in device.interfaces -%}
+{% if device in intent.loopbacks %}
+{% for ip in intent.loopbacks[device] %}
+interface Loopback{{ loop.index0 }}
+ ip address {{ ip.split('/')[0] }} {{ subnet_mask(ip) }}
+ no shutdown
+!
+{% endfor %}
+{% endif %}
+
+{% if device in intent.router_subinterfaces %}
+interface {{ intent.router_trunk_parent }}
+ no shutdown
+!
+{% for intf in intent.router_subinterfaces[device] %}
+interface {{ intent.router_trunk_parent }}.{{ intf.vlan }}
+ encapsulation dot1Q {{ intf.vlan }}
+ ip address {{ intf.ip.split('/')[0] }} {{ subnet_mask(intf.ip) }}
+ no shutdown
+!
+{% endfor %}
+{% endif %}
+
+{% if device in intent.switch_svis %}
+{% for intf in intent.switch_svis[device] %}
 interface {{ intf.name }}
-  description {{ intf.description }}
-  ip address {{ intf.ip }} {{ intf.mask }}
-  no shutdown
+ ip address {{ intf.ip.split('/')[0] }} {{ subnet_mask(intf.ip) }}
+ no shutdown
 !
-{% endfor -%}
+{% endfor %}
+{% endif %}
+
+{% if device in intent.switch_trunks %}
+{% for intf in intent.switch_trunks[device] %}
+interface {{ intf.name }}
+ description {{ intf.description }}
+ switchport mode trunk
+ no shutdown
+!
+{% endfor %}
+{% endif %}
+
+{% if device in intent.switch_access_ports %}
+{% for intf in intent.switch_access_ports[device] %}
+interface {{ intf.name }}
+ description {{ intf.description }}
+ switchport mode access
+ switchport access vlan {{ intf.vlan }}
+ no shutdown
+!
+{% endfor %}
+{% endif %}
