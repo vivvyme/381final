@@ -3,20 +3,37 @@ name: Config Pipeline
 on:
   push:
   pull_request:
-  
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v5
+
       - name: Install tools
         run: python3 -m pip install -r config-pipeline/requirements.txt
-      - name: Generate and validate configs
+
+      - name: Check vault secret
+        env:
+          VAULT_PASS: ${{ secrets.VAULT_PASS }}
         run: |
-          cd config-pipeline
-          python3 generate.py
+          if [ -z "$VAULT_PASS" ]; then
+            echo "VAULT_PASS is missing or unavailable"
+            exit 1
+          else
+            echo "VAULT_PASS is available"
+          fi
+
+      - name: Generate and validate configs
+        env:
+          VAULT_PASS: ${{ secrets.VAULT_PASS }}
+        run: |
+          python3 config-pipeline/generate.py
+
       - name: Upload the generated configs
         uses: actions/upload-artifact@v5
         with:
           name: device-configs
           path: config-pipeline/configs/
+
