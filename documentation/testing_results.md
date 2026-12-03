@@ -1,8 +1,10 @@
 # Ansible Playbooks
-
+This is a screenshot of the ansible output after running all playbooks.
+![Ansible OK/Change/Failed Table](<./Testing Results/AnsibleRun.png>)
 
 # Device Config Verification
 ### Access Switch Verification
+This is the show command on a switch showing VLAN creation.
 ```
 SAcc>show vlan br
 
@@ -16,7 +18,7 @@ VLAN Name                             Status    Ports
 ```
 
 ### Core Switch Verification
-
+This is the show command on a switch showing trunking.
 ```
 SCore>show int trunk
 
@@ -49,6 +51,7 @@ Success rate is 60 percent (3/5), round-trip min/avg/max = 2/2/3 ms
 SCore>
 ```
 # EIGRP Verification
+This is a show command on a router showing EIGRP routing.
 ```
 EIGRP-IPv4 Neighbors for AS(100)
 H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
@@ -66,7 +69,7 @@ This is a screenshot of the 201 status code from our put .py file.
 ![RESTCONF PUT 201](<./Testing Results/RESTCONFPUT201.png>)
 
 This is a screenshot the loopback created on the switch.
-![RESTCONF PUT 201](<./Testing Results/LoopbackCreated.png>)
+![Loopback on SCore](<./Testing Results/LoopbackCreated.png>)
 
 # Github Actions
 This is a screenshot of the created Github action passing:
