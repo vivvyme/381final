@@ -25,18 +25,18 @@ for i in range(3):
 	device = ["R1", "R2", "R3"][i]
 	device_ip = ["10.100.10.10", "10.100.10.20", "10.100.10.30"][i]
 	api_url = "https://" + device_ip + "/restconf/data/ietf-interfaces:interfaces"
-	
+
 	loopback_ip = ["10.100.40.10", "10.100.50.20", "10.100.60.30"][i]
 
 	payload = {
 		"ietf-interfaces:interface": {
-			"name": "Loopback1",
+			"name": "Loopback4",
 			"description": "Loopback Created by RESTCONF",
 			"type": "iana-if-type:softwareLoopback",
 			"enabled": true,
 			"ietf-ip:ipv4": {
 				"address": [
-					{ "ip": loopback, "netmask": "255.255.255.0" }
+					{ "ip": loopback_ip, "netmask": "255.255.255.0" }
 				]
 			}
 		}
@@ -44,9 +44,9 @@ for i in range(3):
 
 
 	resp = requests.post(
-		api_url, 
-		auth=basicauth, 
-		headers=headers, 
+		api_url,
+		auth=basicauth,
+		headers=headers,
 		data=json.dumps(payload),
 		verify=False
 	)
