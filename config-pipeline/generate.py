@@ -55,7 +55,8 @@ def validate(intent):
 
     # Validate router loopbacks
     for router, addresses in intent.get("loopbacks", {}).items():
-        for index, ip in enumerate(addresses):
+        for index, address in enumerate(addresses):
+            ip = f"{address['ip']}/{ipaddress.ip_network('0.0.0.0/' + address['mask']).prefixlen}"
             check_ip(ip, f"{router} Loopback{index}")
 
     # Validate router subinterfaces

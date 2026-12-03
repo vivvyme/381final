@@ -2,9 +2,9 @@
 hostname {{ device }}
 !
 {% if device in intent.loopbacks %}
-{% for ip in intent.loopbacks[device] %}
+{% for intf in intent.loopbacks[device] %}
 interface Loopback{{ loop.index0 }}
- ip address {{ ip.split('/')[0] }} {{ subnet_mask(ip) }}
+ ip address {{ intf.ip }} {{ intf.mask }}
  no shutdown
 !
 {% endfor %}
