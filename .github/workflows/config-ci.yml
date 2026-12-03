@@ -14,6 +14,17 @@ jobs:
       - name: Install tools
         run: python3 -m pip install -r config-pipeline/requirements.txt
 
+      - name: Check vault secret
+        env:
+          VAULT_PASS: ${{ secrets.VAULT_PASS }}
+        run: |
+          if [ -z "$VAULT_PASS" ]; then
+            echo "VAULT_PASS is missing or unavailable"
+            exit 1
+          else
+            echo "VAULT_PASS is available"
+          fi
+
       - name: Generate and validate configs
         env:
           ANSIBLE_VAULT_PASSWORD: ${{ secrets.VAULT_PASS }}
