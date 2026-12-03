@@ -3,15 +3,15 @@ all:
   children:
     switches:
       hosts:
-        SW1:
-          ansible_host: 10.100.0.100
-        SW2:
-          ansible_host: 10.100.0.200
+        SCore:
+          ansible_host: 10.100.10.100
+        SAcc:
+          ansible_host: 10.100.10.200
     routers:
       hosts:
         R1:
-          ansible_host: 10.100.0.10
+          ansible_host: 10.100.10.10
         R2:
-          ansible_host: 10.100.0.20
+          ansible_host: 10.100.10.20
         R3:
-          ansible_host: 10.100.0.30
+          ansible_host: 10.100.10.30

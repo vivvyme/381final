@@ -1,0 +1,12 @@
+---
+- name: Start Base Config Block
+  block:
+    - name: Config Hostname
+      cisco.ios.ios_config:
+        lines:
+          - "hostname {{ inventory_hostname }}"
+
+    - name: Config MOTD Banner
+      cisco.ios.ios_config:
+        lines:
+          - "banner motd #{{ banner_motd_text }}#"
