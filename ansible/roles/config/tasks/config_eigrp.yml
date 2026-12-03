@@ -1,0 +1,22 @@
+---
+- name: Start EIGRP Config Block
+  block:
+    - name: Config Loopbacks
+      cisco.ios.ios_config:
+        parents: "interface Loopback{{ idx }}"
+        lines:
+          - "description Loopback{{ idx }} advertised into EIGRP"
+          - "ip address {{ item.ip }} {{ item.mask }}"
+      loop: "{{ loopbacks[inventory_hostname] }}"
+      loop_control:
+        index_var: idx
+        label: "Loopback{{ idx }}"
+
+    - name: Config EIGRP Networks
+      cisco.ios.ios_config:
+        parents: "router eigrp {{ eigrp_as }}"
+        lines:
+          - "network {{ item.ip }} 0.0.0.0"
+      loop: "{{ router_subinterfaces[inventory_hostname] + loopbacks[inventory_hostname] }}"
+      loop_control:
+        label: "{{ item.ip }}"

@@ -1,1 +1,30 @@
 ---
+- name: Include Base Config
+  ansible.builtin.include_tasks:
+    file: config_base.yml
+
+- name: Start Switch Config Block
+  when: "'switches' in group_names"
+  block:
+    - name: Include Switch Base Config
+      ansible.builtin.include_tasks:
+        file: switch_config_base.yml
+
+    - name: Include VLAN Config
+      ansible.builtin.include_tasks:
+        file: config_vlan.yml
+
+- name: Start Router Config Block
+  when: "'routers' in group_names"
+  block:
+    - name: Include Router Base Config
+      ansible.builtin.include_tasks:
+        file: router_config_base.yml
+
+    - name: Include EIGRP Config
+      ansible.builtin.include_tasks:
+        file: config_eigrp.yml
+
+- name: Include Service Config
+  ansible.builtin.include_tasks:
+    file: config_service.yml

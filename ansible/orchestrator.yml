@@ -4,8 +4,14 @@
   strategy: linear
   gather_facts: false
   vars:
-    ansible_network_os: cisco.ios
-    ansible_connection: ansible.netcommon.net_cli
+    ansible_network_os: cisco.ios.ios
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_cli_ssh_type: paramiko
+    ansible_user: "{{ cisco_user }}"
+    ansible_password: "{{ cisco_pass }}"
+    ansible_become: true
+    ansible_become_method: enable
+    ansible_become_password: "{{ cisco_enable_pass }}"
   roles:
     - gatherfacts
     - config

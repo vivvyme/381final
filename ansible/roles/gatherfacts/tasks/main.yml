@@ -1,1 +1,6 @@
 ---
+- name: Start Ping Block
+  block:
+    - name: Start Ping Task
+      ansible.builtin.include_tasks:
+        file: ping.yml

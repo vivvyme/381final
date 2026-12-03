@@ -1,0 +1,17 @@
+---
+- name: State OS Detected
+  ansible.builtin.debug:
+    msg: "Detected OS: {{ ansible_network_os }}"
+
+- name: Verify Connectivity To Devices
+  ansible.builtin.ping:
+
+- name: Verify Login To Devices
+  cisco.ios.ios_command:
+    commands:
+      - show version | include uptime
+  register: gatherfacts_login
+
+- name: Show Device Login Result
+  ansible.builtin.debug:
+    msg: "{{ inventory_hostname }} logged in: {{ gatherfacts_login.stdout[0] }}"
