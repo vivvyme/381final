@@ -15,8 +15,8 @@ DEVICES = {
     "R1":  {"host": "10.100.10.10"},
     "R2":  {"host": "10.100.10.20"},
     "R3":  {"host": "10.100.10.30"},
-    "SW1": {"host": "10.100.10.100"},
-    "SW2": {"host": "10.100.10.200"},
+    "SCore": {"host": "10.100.10.100"},
+    "SAcc": {"host": "10.100.10.200"},
 }
 
 cisco_user = get_secret('cisco_user')
@@ -36,7 +36,7 @@ def list_devices() -> str:
 
 @mcp.tool()
 def run_show_command(device: str, command: str) -> str:
-    """Run a 'show' command on a device (R1, R2, SW1) and return its output."""
+    """Run a 'show' command on a device (R1, R2, SCore) and return its output."""
     if device not in DEVICES:
         return f"Unknown device '{device}'."
     if not command.strip().startswith("show"):

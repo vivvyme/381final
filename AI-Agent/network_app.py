@@ -19,8 +19,8 @@ DEVICES = {
     "R1":  {"host": "10.100.10.10"},
     "R2":  {"host": "10.100.10.20"},
     "R3":  {"host": "10.100.10.30"},
-    "SW1": {"host": "10.100.10.100"},
-    "SW2": {"host": "10.100.10.200"},
+    "SCore": {"host": "10.100.10.100"},
+    "SAcc": {"host": "10.100.10.200"},
 }
 
 cisco_user = get_secret('cisco_user')
@@ -31,7 +31,7 @@ CREDS = {"device_type": "cisco_ios", "username": cisco_user,
 
 SYSTEM = (
     "You inspect and configure a small Cisco lab (routers R1 and R2, switch "
-    "SW1) from plain-English requests. The devices run classic IOS on CML; "
+    "SCore) from plain-English requests. The devices run classic IOS on CML; "
     "interfaces are named like Ethernet0/0. To change a device, call "
     "configure(device, config) with the exact IOS commands (no 'configure "
     "terminal'). To read state, use run_show_command with a 'show' command. "
@@ -76,7 +76,7 @@ async def run_agent(question):
 
 def show_agent():
     st.title("Network Agent")
-    st.write("Ask the agent to inspect or configure the lab (R1, R2, SW1) in plain English.")
+    st.write("Ask the agent to inspect or configure the lab (R1, R2, SCore) in plain English.")
     question = st.text_input("What do you want to do?",
                              placeholder="Give R2 a loopback 22 with IP 10.0.0.22/32")
     if st.button("Run") and question:
