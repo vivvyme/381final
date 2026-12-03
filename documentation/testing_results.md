@@ -62,7 +62,11 @@ H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  
 ```
 
 # RESTCONF Put
+This is a screenshot of the 201 status code from our put .py file.
+![RESTCONF PUT 201](<./Testing Results/RESTCONFPUT201.png>)
 
+This is a screenshot the loopback created on the switch.
+![RESTCONF PUT 201](<./Testing Results/LoopbackCreated.png>)
 
 # Github Actions
 This is a screenshot of the created Github action passing:
