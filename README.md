@@ -1,4 +1,4 @@
-CNIT-381 Netowrk Programability and Automation Final Project
+CNIT-381 Network Programability and Automation Final Project
 ============================================================
 By: Aiden Hauser and Conan Hetzel
 
