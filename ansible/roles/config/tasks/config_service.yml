@@ -20,6 +20,5 @@
       cisco.ios.ios_config:
         lines:
           - ip http secure-server
-          - ip http secure-trustpoint TP-self-signed-2699511430
           - ip http authentication local
           - restconf
