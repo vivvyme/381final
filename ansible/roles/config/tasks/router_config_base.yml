@@ -1,0 +1,4 @@
+---
+- name: Start Base Config Block
+  block:
+    - name: Config Hostname

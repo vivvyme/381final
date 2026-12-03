@@ -1,0 +1,7 @@
+---
+- name: State OS Detected
+  ansible.builtin.debug:
+    msg: "Detected OS: {{ ansible_network_os }}"
+
+- name: Verify Connectivity To Devices
+  ansible.builtin.ping:
