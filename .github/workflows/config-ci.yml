@@ -27,7 +27,7 @@ jobs:
 
       - name: Generate and validate configs
         env:
-          ANSIBLE_VAULT_PASSWORD: ${{ secrets.VAULT_PASS }}
+          VAULT_PASS: ${{ secrets.VAULT_PASS }}
         run: |
           python3 config-pipeline/generate.py
 
