@@ -1,0 +1,5 @@
+.vaultpass
+.git
+.github
+**/__pycache__
+**/*.pyc
