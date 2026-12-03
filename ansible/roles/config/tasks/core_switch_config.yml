@@ -1,0 +1,31 @@
+---
+- name: Start Core Switch Config Block
+  block:
+    - name: Check Existing HTTPS Certificate
+      cisco.ios.ios_command:
+        commands:
+          - show crypto pki certificates | include Associated Trustpoints
+      register: config_core_pki
+
+    - name: Config HTTPS Trustpoint
+      cisco.ios.ios_config:
+        parents: crypto pki trustpoint HTTPS-SELF
+        lines:
+          - enrollment selfsigned
+          - serial-number none
+          - ip-address none
+
+    - name: Generate Self-Signed Certificate
+      cisco.ios.ios_command:
+        commands:
+          - configure terminal
+          - command: crypto pki enroll HTTPS-SELF
+            prompt: "Generate Self Signed Router Certificate\\? \\[yes/no\\]"
+            answer: "yes"
+          - end
+      when: "'HTTPS-SELF' not in config_core_pki.stdout[0]"
+
+    - name: Point HTTPS Server At Certificate
+      cisco.ios.ios_config:
+        lines:
+          - ip http secure-trustpoint HTTPS-SELF

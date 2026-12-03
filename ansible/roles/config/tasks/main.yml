@@ -14,6 +14,11 @@
       ansible.builtin.include_tasks:
         file: config_vlan.yml
 
+    - name: Include Core Switch Config
+      when: inventory_hostname == 'SCore'
+      ansible.builtin.include_tasks:
+        file: core_switch_config.yml
+
 - name: Start Router Config Block
   when: "'routers' in group_names"
   block:
