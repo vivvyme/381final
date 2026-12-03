@@ -3,13 +3,6 @@ name: Config Pipeline
 on:
   push:
   pull_request:
-  
-
-name: Config Pipeline
-
-on:
-  push:
-  pull_request:
 
 jobs:
   generate:
