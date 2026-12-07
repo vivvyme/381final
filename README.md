@@ -13,8 +13,6 @@ ansible-playbook -i ../inventory/inventory.yml orchestrator.yml
 
 If you would like to run specific roles, please comment out the role you don't want to run in the `orchestrator.yml`
 
-To 
-
 # Ansible Main Roles
 ## Gather Facts
 The gatherfacts role logs into the devices and runs a quick ping from ansible. Next, it then runs some show commands to fully verify connectivity- printing that the device has been logged into.
