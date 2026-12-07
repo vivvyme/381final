@@ -4,6 +4,17 @@ By Aiden Hauser and Conan Hetzel
 
 Our final project seeks to automate the configuration and management of a small network with 3 different routers connected to a core switch, which is in turn connected to an access switch. The primary method of configuration uses Ansible, which applies basic configurations, interface configurations with EIGRP, and sets up the configurations needed for RESTCONF. RESTCONF is used to gather data on each device’s interfaces and to create new loopbacks on each router in order to prove that RESTCONF can be used to configure devices. Finally, we also have an AI agent that uses Anthropic APIs to have an easy-to-use interface for managing devices on a large scale. For verification, we have a CI/CD pipeline that uses lint checks for syntax checking, and a custom verification code that verifies that no two interfaces in the network share the same IP address.
 
+# How to Run
+All playbooks can be controlled and instrumented via `orchestrator.yml`
+
+```bash
+ansible-playbook -i ../inventory/inventory.yml orchestrator.yml
+```
+
+If you would like to run specific roles, please comment out the role you don't want to run in the `orchestrator.yml`
+
+To 
+
 # Ansible Main Roles
 ## Gather Facts
 The gatherfacts role logs into the devices and runs a quick ping from ansible. Next, it then runs some show commands to fully verify connectivity- printing that the device has been logged into.
